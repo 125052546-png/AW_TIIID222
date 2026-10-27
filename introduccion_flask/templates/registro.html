@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+</head>
+<body>
+
+    <div>
+        <h1>REGISTRO</h1>
+        {% with mensajes = get_flashed_messages() %}{% for m in mensajes %}<p style="color:red">{{ m }}</p>{% endfor %}{% endwith %}
+        <form action="{{ url_for('registro') }}" method="post">
+            <label>Nombre(s):</label>
+            <input type="text" name = "nombre" required>
+            <br><br>
+            <label>apellido paterno</label>
+            <input type="text" name = "apellido_p" required>
+            <br><br>
+            <label>apellido materno</label>
+            <input type="text" name = "apellido_m" required>
+            <br><br>
+            <label>correo</label>
+            <input type="email" name="correo" required>
+            <br><br>
+            <label>contraseña</label>
+            <input type="password" name="password" required>
+            <br><br>
+            <label for="id_rol">Tipo de usuario</label>
+            <select name="id_rol" id="id_rol" required>
+                <option value="1">Administrador</option>
+                <option value="2">Usuario</option>
+            </select>
+            <button type="submit">Registrarse</button>
+
+        </form>
+        <p><a href="{{ url_for('login') }}">Regresar al login</a></p>
+    </div>
+    
+</body>
+</html>
