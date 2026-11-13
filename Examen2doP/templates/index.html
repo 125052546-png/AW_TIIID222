@@ -1,0 +1,88 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>crud de papeleria</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    
+        <div>
+            <h1 class="text-3xl font-bold">Ingresar producto</h1>
+
+             {% with mesajes= get_flashed_messages() %}
+             {% if mesajes %}
+             {% for msj in mesajes %}
+             <h3>{{msj}}</h3>
+             {% endfor %}
+             {% endif %}
+             {% endwith %}
+            <form action="/guardar" method = "POST">
+                <div style="display: flex; gap: 10px">
+
+                
+                
+
+                <input type="text" class="label"
+                name ="nombre"
+                placeholder="nombre">
+                
+
+                <input type="text"class="label"
+                name ="descripcion"
+                placeholder="descripcion">
+               
+
+                <input type="text"class="label"
+                name ="precio"
+                placeholder="precio">
+                
+
+                <input type="text"class="label"
+                name ="stock"
+                placeholder="stock">
+
+
+                <button class="btn btn-success w-64 rounded-full" type ="submit">Guardar </button>
+                
+                </div>
+            </form>
+
+        </div>
+
+        <table class="table table-pin-rows bg-base-200">
+            <thead>
+                <tr>
+                    <td>ID: </td>
+                    <td>NOMBRE: </td>
+                    <td>DESCRIPCION:</td>
+                    <td>PRECIO: </td>
+                    <TD>STOCK: </TD>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alb in listProd %}
+                <tr>
+                    <td>{{alb.0}}</td>
+                    <td>{{alb.1}}</td>
+                    <td>{{alb.2}}</td>
+                    <td>{{alb.3}}</td>
+                    <td>{{alb.4}}</td>
+                    <td>
+                        <a class="btn btn-warning" href="/editar/{{alb.0}}">editar</a>
+                        <a class="btn btn-error" href="/eliminar/{{alb.0}}">eliminar</a>
+                        
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    
+        </body>
+</html>
