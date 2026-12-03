@@ -1,41 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body>
+<body class="min-h-screen bg-base-200">
+    <main class="flex min-h-screen items-center justify-center px-4 py-10">
+        <section class="card w-full max-w-xl bg-base-100 shadow-xl">
+            <div class="card-body">
+                
+                <div class="flex items-center justify-between gap-2">
+                    <h1 class="card-title text-3xl">Registrar usuario</h1>
+                    {% if es_admin %}
+                    <a class="btn btn-sm btn-outline btn-error" href="{{ url_for('logout') }}">Cerrar sesión</a>
+                    {% endif %}
+                </div>
 
-    <div>
-        <h1>REGISTRO</h1>
-        {% with mensajes = get_flashed_messages() %}{% for m in mensajes %}<p style="color:red">{{ m }}</p>{% endfor %}{% endwith %}
-        <form action="{{ url_for('registro') }}" method="post">
-            <label>Nombre(s):</label>
-            <input type="text" name = "nombre" required>
-            <br><br>
-            <label>apellido paterno</label>
-            <input type="text" name = "apellido_p" required>
-            <br><br>
-            <label>apellido materno</label>
-            <input type="text" name = "apellido_m" required>
-            <br><br>
-            <label>correo</label>
-            <input type="email" name="correo" required>
-            <br><br>
-            <label>contraseña</label>
-            <input type="password" name="password" required>
-            <br><br>
-            <label for="id_rol">Tipo de usuario</label>
-            <select name="id_rol" id="id_rol" required>
-                <option value="1">Administrador</option>
-                <option value="2">Usuario</option>
-            </select>
-            <button type="submit">Registrarse</button>
+                {% with mensajes = get_flashed_messages() %}
+                    {% for mensaje in mensajes %}
+                        <div role="alert" class="alert alert-error">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endwith %}
 
-        </form>
-        <p><a href="{{ url_for('login') }}">Regresar al login</a></p>
-    </div>
-    
+                <form action="{{ url_for('registro') }}" method="post" class="mt-4 space-y-4">
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Nombre</span>
+                        <input class="input input-bordered w-full" type="text" name="nombre" required>
+                    </label>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <label class="form-control w-full">
+                            <span class="label-text mb-1">Apellido paterno</span>
+                            <input class="input input-bordered w-full" type="text" name="apellido_p" required>
+                        </label>
+                        <label class="form-control w-full">
+                            <span class="label-text mb-1">Apellido materno</span>
+                            <input class="input input-bordered w-full" type="text" name="apellido_m" required>
+                        </label>
+                    </div>
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Correo</span>
+                        <input class="input input-bordered w-full" type="email" name="correo" required placeholder="nombre@ejemplo.com">
+                    </label>
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Contraseña</span>
+                        <!-- <input class="input input-bordered w-full" type="password" name="password" autocomplete="new-password" required> -->
+                        <input type="password" name="password" class="input validator input-bordered w-full" required placeholder="contraseña" minlength="8" 
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" 
+                        title="Must be more than 8 characters, including number, lowercase letter, uppercase letter" />
+                        <p class="validator-hint">
+                        debe de tener almenos 8 caracteres
+                        <br/>almenos un numero
+                        <br/>almenos una letra minuscula
+                        <br/>alemenos una letra mayuscula
+                        </p>
+                    </label>
+
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Tipo de usuario</span>
+                        <select class="select select-bordered w-full" name="id_rol" id="id_rol" required>
+                            <option value="" disabled selected>Selecciona un rol</option>
+                            {% for id_rol, nombre_rol in roles %}
+                            <option value="{{ id_rol }}">{{ nombre_rol|capitalize }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button class="btn btn-primary" type="submit">Registrar</button>
+                        {% if es_admin %}
+                        <a class="btn btn-ghost" href="{{ url_for('admin') }}">Cancelar</a>
+                        {% else %}
+                        <a class="btn btn-ghost" href="{{ url_for('login') }}">Cancelar</a>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
