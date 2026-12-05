@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>editar producto</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    <div>
+        <h1 class="text-3xl font-bold">Editar producto</h1>
+        <form action="/actualizar/{{producto.0}}" method="POST">
+            <input class="label" type="text" name="nombre" value="{{producto.1}}" placeholder="nombre">
+            <input class="label" type="text" name="descripcion" value="{{producto.2}}" placeholder="descripcion">
+            <input class="label" type="text" name="precio" value="{{producto.3}}" placeholder="precio">
+            <input class="label" type="text" name="stock" value="{{producto.4}}" placeholder="stock">
+            <button class="btn btn-success w-64 rounded-full" type = "submit">Actualizar</button>
+        </form>
+    </div>
+</body>
+</html>

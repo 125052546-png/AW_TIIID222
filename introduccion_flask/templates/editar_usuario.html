@@ -1,0 +1,67 @@
+{% extends 'nav_footer.html' %}
+
+{% block title %}Editar usuario{% endblock %}
+
+{% block content %}
+<main class="min-h-screen bg-base-200 px-4 py-10">
+    <section class="card mx-auto w-full max-w-2xl bg-base-100 shadow-xl">
+        <div class="card-body">
+            <p class="text-sm font-semibold uppercase tracking-widest text-primary">Panel de administración</p>
+            <h1 class="card-title text-3xl">Editar usuario</h1>
+            <p class="text-base-content/70">ID de usuario: {{ usuario[0] }}</p>
+
+            {% with mensajes = get_flashed_messages() %}
+                {% for mensaje in mensajes %}
+                    <div role="alert" class="alert alert-error">{{ mensaje }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="post" class="mt-4 space-y-4">
+                <label class="form-control w-full">
+                    <span class="label-text mb-1">Nombre</span>
+                    <input class="input input-bordered w-full" type="text" name="nombre" value="{{ usuario[1] }}" required>
+                </label>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Apellido paterno</span>
+                        <input class="input input-bordered w-full" type="text" name="apellido_p" value="{{ usuario[2] }}" required>
+                    </label>
+                    <label class="form-control w-full">
+                        <span class="label-text mb-1">Apellido materno</span>
+                        <input class="input input-bordered w-full" type="text" name="apellido_m" value="{{ usuario[3] }}" required>
+                    </label>
+                </div>
+                <label class="form-control w-full">
+                    <span class="label-text mb-1">Correo</span>
+                    <input class="input input-bordered w-full" type="email" name="correo" value="{{ usuario[4] }}" required>
+                </label>
+                <label class="form-control w-full">
+                    <span class="label-text mb-1">Rol</span>
+                    <select class="select select-bordered w-full" name="id_rol" required>
+                        {% for id_rol, nombre_rol in roles %}
+                        <option value="{{ id_rol }}" {% if id_rol == usuario[5] %}selected{% endif %}>{{ nombre_rol|capitalize }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <label class="form-control w-full">
+                    <span class="label-text mb-1">Nueva contraseña</span>
+                    <input type="password" name="password" class="input validator input-bordered w-full" required placeholder="contraseña" minlength="8" 
+                        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" 
+                        title="Must be more than 8 characters, including number, lowercase letter, uppercase letter" />
+                        <p class="validator-hint">
+                        debe de tener almenos 8 caracteres
+                        <br/>almenos un numero
+                        <br/>almenos una letra minuscula
+                        <br/>alemenos una letra mayuscula
+                        </p>
+                    <span class="label-text-alt mt-1">Déjala en blanco para conservar la contraseña actual</span>
+                </label>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button class="btn btn-primary" type="submit">Guardar cambios</button>
+                    <a class="btn btn-ghost" href="{{ url_for('admin') }}">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-base-200">
+    <main class="flex min-h-screen items-center justify-center px-4 py-10">
+        <section class="card w-full max-w-md bg-base-100 shadow-xl">
+            <div class="card-body">
+                <p class="text-sm font-semibold uppercase tracking-widest text-primary">Bienvenido</p>
+                <h1 class="card-title text-3xl">Iniciar sesion</h1>
+
+                {% with mensajes = get_flashed_messages() %}
+                    {% for mensaje in mensajes %}
+                        <div role="alert" class="alert alert-info mt-2">{{ mensaje }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form action="{{ url_for('login') }}" method="POST" class="mt-4 space-y-4">
+                    <div>
+                        <label class="label mb-1">
+                            <span class="label-text font-medium">Correo</span>
+                        </label>
+                        <label class="input validator w-full">
+                            <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </g>
+                            </svg>
+                            <input type="email" name="correo" placeholder="nombre@ejemplo.com" required />
+                        </label>
+                        <div class="validator-hint hidden">Ingresa un correo electrónico válido</div>
+                    </div>
+
+                    <div>
+                        <label class="label mb-1">
+                            <span class="label-text font-medium">Contraseña</span>
+                        </label>
+                        <label class="input validator w-full">
+                            <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+                                    <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
+                                    <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                                </g>
+                            </svg>
+                            <input type="password" name="password" placeholder="Contraseña" required />
+                        </label>
+                    </div>
+
+                    <div class="pt-2">
+                        <button class="btn btn-primary w-full" type="submit">Entrar</button>
+                    </div>
+                </form>
+
+                <div class="divider my-4 text-sm text-base-content/60">¿No tienes cuenta?</div>
+
+                <a class="btn btn-outline w-full" href="{{ url_for('registro') }}">Registrarse</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
